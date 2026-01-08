@@ -1,26 +1,213 @@
 @import "tailwindcss";
 
+/* Retro Japanese Theme - Blind Date */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Background colors */
+  --bg-primary: #F5F3EF;
+  --bg-secondary: #E8E4DC;
+  --bg-tertiary: #D4CFC4;
+
+  /* Text colors */
+  --text-primary: #2C2C2C;
+  --text-secondary: #6B6B6B;
+  --text-muted: #9B9B9B;
+
+  /* Accent colors */
+  --accent: #C54B4B;
+  --accent-light: #E8A0A0;
+  --accent-dark: #A03A3A;
+
+  /* Calendar specific */
+  --today: #C54B4B;
+  --past: #B8B4AC;
+  --future: #F5F3EF;
+
+  /* Borders and shadows */
+  --border: #D4CFC4;
+  --shadow: rgba(0, 0, 0, 0.05);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Explicit Light Mode (overrides system dark preference) */
+[data-theme="light"] {
+  /* Background colors */
+  --bg-primary: #F5F3EF;
+  --bg-secondary: #E8E4DC;
+  --bg-tertiary: #D4CFC4;
+
+  /* Text colors */
+  --text-primary: #2C2C2C;
+  --text-secondary: #6B6B6B;
+  --text-muted: #9B9B9B;
+
+  /* Accent colors */
+  --accent: #C54B4B;
+  --accent-light: #E8A0A0;
+  --accent-dark: #A03A3A;
+
+  /* Calendar specific */
+  --today: #C54B4B;
+  --past: #B8B4AC;
+  --future: #F5F3EF;
+
+  /* Borders and shadows */
+  --border: #D4CFC4;
+  --shadow: rgba(0, 0, 0, 0.05);
 }
 
+/* Dark Mode */
+[data-theme="dark"] {
+  /* Background colors */
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #242424;
+  --bg-tertiary: #2e2e2e;
+
+  /* Text colors */
+  --text-primary: #e8e4dc;
+  --text-secondary: #a8a8a8;
+  --text-muted: #6b6b6b;
+
+  /* Accent colors - keep the red but adjust */
+  --accent: #e05555;
+  --accent-light: #3d2a2a;
+  --accent-dark: #ff6b6b;
+
+  /* Calendar specific */
+  --today: #e05555;
+  --past: #2a2a2a;
+  --future: #1a1a1a;
+
+  /* Borders and shadows */
+  --border: #3a3a3a;
+  --shadow: rgba(0, 0, 0, 0.3);
+}
+
+/* System preference detection */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-theme="light"]) {
+    /* Background colors */
+    --bg-primary: #1a1a1a;
+    --bg-secondary: #242424;
+    --bg-tertiary: #2e2e2e;
+
+    /* Text colors */
+    --text-primary: #e8e4dc;
+    --text-secondary: #a8a8a8;
+    --text-muted: #6b6b6b;
+
+    /* Accent colors */
+    --accent: #e05555;
+    --accent-light: #3d2a2a;
+    --accent-dark: #ff6b6b;
+
+    /* Calendar specific */
+    --today: #e05555;
+    --past: #2a2a2a;
+    --future: #1a1a1a;
+
+    /* Borders and shadows */
+    --border: #3a3a3a;
+    --shadow: rgba(0, 0, 0, 0.3);
   }
 }
 
+@theme inline {
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-tertiary: var(--bg-tertiary);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-accent-dark: var(--accent-dark);
+  --color-today: var(--today);
+  --color-past: var(--past);
+  --color-border: var(--border);
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'Consolas', monospace;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+/* Utility classes for the retro theme */
+.card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  box-shadow: 0 1px 2px var(--shadow);
+}
+
+.btn {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--text-muted);
+  border-radius: 2px;
+  padding: 8px 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btn:hover {
+  background: var(--bg-secondary);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.btn-primary:hover {
+  background: var(--accent-dark);
+}
+
+/* Focus states */
+.focus-active {
+  border-left: 3px solid var(--accent);
+  background: var(--bg-primary);
+}
+
+.focus-inactive {
+  opacity: 0.6;
+  background: var(--bg-tertiary);
+}
+
+/* Calendar day states */
+.day-past {
+  color: var(--text-muted);
+  background: var(--past);
+}
+
+.day-today {
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+}
+
+.day-future {
+  background: var(--bg-primary);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-tertiary);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
 }
